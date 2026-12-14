@@ -111,6 +111,19 @@ export default async function sitemap() {
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    // El aviso de privacidad y los términos (#81).
+    {
+      url: urlDelSitio("/privacidad"),
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: urlDelSitio("/terminos"),
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
     // Lo que busca un dueño antes de registrarse: cuánto cuesta.
     {
       url: urlDelSitio("/planes"),

@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { CAMPO_TRAMPA, PROPS_TRAMPA } from "../lib/trampa";
+import AvisoLegal from "./aviso-legal";
 
 export default function Waitlist() {
   const [role, setRole] = useState("comensal");
@@ -81,6 +82,8 @@ export default function Waitlist() {
           {state.status === "sending" ? "Enviando…" : "Avísame"}
         </button>
       </div>
+
+      <AvisoLegal accion="Al dejar tu correo" conTerminos={false} />
 
       <p
         className={

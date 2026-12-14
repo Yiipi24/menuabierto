@@ -810,6 +810,30 @@ desde "Ayuda" en la barra de arriba del panel y desde el final de la lista
   `slug.test.mjs` compara `RESERVADAS` con la lista de la última migración que
   redefine `slug_reservado`, para que las dos no se separen.
 
+## Aviso de privacidad y términos
+
+`/privacidad` (aviso integral, con el aviso corto arriba en `#simplificado`) y
+`/terminos` (#81). Se enlazan desde el pie (`app/pie.js`), y cada formulario
+que pide datos personales —registro, reclamo de ficha, lista de espera— lleva
+junto al botón la línea de `app/aviso-legal.js`.
+
+- **El texto sale de `lib/legal.js`**: qué datos se recaban y para qué
+  (`datosQueRecabamos`), los proveedores que los tratan y a quién se transfieren
+  (`terceros`), cuánto se guardan (`conservacion`) y los apartados de los
+  términos. El nombre y los días de la cookie del visitante se leen de
+  `lib/eventos.js`, y el correo, de `lib/soporte.js`. Si se agrega un formulario
+  o un proveedor nuevo, va en esa lista; `tests/unitarias/legal.test.mjs` revisa
+  que estén los que hay.
+- **La identidad del responsable** se prende con `LEGAL_RAZON_SOCIAL`,
+  `LEGAL_DOMICILIO` y `LEGAL_RFC` en Vercel (requiere despliegue). Sin ellas el
+  aviso nombra a "Menú Abierto", da el correo y dice que la razón social y el
+  domicilio se dan a quien los pida. La ley pide la identidad y el domicilio
+  del responsable: hay que llenarlas antes de lanzar.
+- **`ACTUALIZADO`** (en `lib/legal.js`) es la fecha que ven ambas páginas: se
+  cambia a mano cuando cambia el contenido.
+- El texto lo escribió el equipo a partir de lo que hace el código; conviene
+  que lo revise un abogado antes de lanzar.
+
 ## Cabeceras de seguridad
 
 `next.config.js` manda a todo el sitio:

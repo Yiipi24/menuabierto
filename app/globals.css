@@ -10822,3 +10822,22 @@ a.publicacion-nombre:hover { text-decoration: underline; }
 .qr-hecho { color: var(--verde); font-weight: 600; }
 
 #google form { margin-top: 14px; }
+
+/* ---------- aviso de privacidad y términos (#81) ---------- */
+
+/* El aviso corto arriba del integral: que se distinga de las secciones. */
+.legal-resumen {
+  margin: 8px 0 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 1.6;
+}
+.legal-resumen h2 { margin-top: 0; font-size: 18px; }
+.legal ul { padding-left: 1.2em; line-height: 1.6; }
+.legal li + li { margin-top: 4px; }
+.legal code { font-size: 0.92em; }
+
+/* La línea junto al botón de un formulario que manda datos personales. */
+.aviso-legal { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+.aviso-legal a { text-decoration: underline; }

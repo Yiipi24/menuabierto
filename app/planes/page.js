@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Nav from "../nav";
+import Pie from "../pie";
 import { CatalogoDePlanes, FormasDePago } from "./catalogo";
 import { MONEDA, precioDe } from "../../lib/cobro";
 import { pesos } from "../../lib/precios";
@@ -65,6 +66,7 @@ export default async function Planes() {
 
         <FormasDePago />
       </main>
+      <Pie />
     </>
   );
 }
