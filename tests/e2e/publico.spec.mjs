@@ -108,3 +108,18 @@ test("el webhook de WhatsApp rechaza lo que no viene firmado y no se deja verifi
   );
   expect(verificacion.status()).toBe(403);
 });
+
+test("el aviso de privacidad y los términos están publicados y enlazados desde el pie", async ({ page }) => {
+  for (const [ruta, titulo] of [
+    ["/privacidad", "Aviso de privacidad"],
+    ["/terminos", "Términos y condiciones"],
+  ]) {
+    const respuesta = await page.goto(ruta);
+    expect(respuesta.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveText(titulo);
+  }
+  await page.goto("/ayuda");
+  const pie = page.locator("footer");
+  await expect(pie.getByRole("link", { name: "Aviso de privacidad" })).toHaveAttribute("href", "/privacidad");
+  await expect(pie.getByRole("link", { name: "Términos y condiciones" })).toHaveAttribute("href", "/terminos");
+});

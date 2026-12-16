@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { registrar } from "./actions";
 import { PROPS_TRAMPA } from "../../lib/trampa";
+import AvisoLegal from "../aviso-legal";
 
 const inicial = { status: "idle", message: "" };
 
@@ -100,6 +101,8 @@ export default function RegistroForm({ next = "/" }) {
       <button className="btn btn-block" type="submit" disabled={pending}>
         {pending ? "Creando cuenta…" : "Crear cuenta"}
       </button>
+
+      <AvisoLegal accion="Al crear tu cuenta" />
 
       {state.status === "error" ? (
         <p className="form-msg err" role="alert">

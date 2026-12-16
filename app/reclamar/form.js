@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { buscarFichas, reclamarFicha } from "./actions";
+import AvisoLegal from "../aviso-legal";
 
 const busquedaInicial = { status: "idle", message: "", resultados: [] };
 const reclamoInicial = { status: "idle", message: "" };
@@ -116,6 +117,8 @@ export default function ReclamarForm({ fichaInicial = null }) {
           <button className="btn" type="submit" disabled={reclamando}>
             {reclamando ? "Enviando…" : "Enviar solicitud"}
           </button>
+
+          <AvisoLegal accion="Al enviar la solicitud" />
 
           {reclamo.status === "error" ? (
             <p className="form-msg err" role="alert">

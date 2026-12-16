@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Nav from "../nav";
+import Pie from "../pie";
 import BotonInstalar from "./boton";
 import { currentUser } from "../../lib/supabase";
 
@@ -44,6 +45,7 @@ export default async function Instalar() {
           </Link>
         )}
       </main>
+      <Pie />
     </>
   );
 }

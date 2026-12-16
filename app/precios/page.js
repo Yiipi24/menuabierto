@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Nav from "../nav";
+import Pie from "../pie";
 import BotonCerca from "./cerca";
 import { supabaseServer } from "../../lib/supabase";
 import { pesos } from "../../lib/precios";
@@ -162,6 +163,7 @@ export default async function Precios({ searchParams }) {
           hasta una hora por detrás de la cocina. <Link href="/">Volver a la búsqueda</Link>
         </p>
       </main>
+      <Pie />
     </>
   );
 }

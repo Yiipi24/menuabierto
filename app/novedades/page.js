@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUser } from "../../lib/supabase";
 import Nav from "../nav";
+import Pie from "../pie";
 import Feed from "./feed";
 import { cargarFeed, misSeguidos } from "../_social/datos";
 
@@ -91,6 +92,7 @@ export default async function Novedades() {
           ) : null}
         </div>
       </main>
+      <Pie />
     </>
   );
 }
