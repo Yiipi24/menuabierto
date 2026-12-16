@@ -33,7 +33,7 @@ function Parrafo({ texto }) {
 
 export default function Terminos() {
   const r = responsable();
-  const apartados = apartadosDeTerminos();
+  const apartados = apartadosDeTerminos(r);
 
   return (
     <>

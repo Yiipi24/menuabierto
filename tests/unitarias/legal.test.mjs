@@ -35,6 +35,15 @@ test("con las variables, el responsable queda completo y se nombra con su razón
   assert.equal(nombreDelResponsable(r), "Ejemplo Comercial, S.A. de C.V., que opera Menú Abierto");
 });
 
+test("la ciudad de los tribunales solo sale en los términos si está puesta", () => {
+  const ley = (r) => apartadosDeTerminos(r).find((a) => a.id === "ley").parrafos;
+  assert.equal(responsable({}).ciudadTribunales, null);
+  assert.equal(ley(responsable({})).length, 1);
+  const conCiudad = ley(responsable({ LEGAL_CIUDAD_TRIBUNALES: " Monterrey, Nuevo León " }));
+  assert.equal(conCiudad.length, 2);
+  assert.match(conCiudad[1], /tribunales competentes de Monterrey, Nuevo León\.$/);
+});
+
 test("una variable vacía cuenta como ausente", () => {
   const r = responsable({ LEGAL_RAZON_SOCIAL: "   ", LEGAL_DOMICILIO: "" });
   assert.equal(r.razonSocial, null);

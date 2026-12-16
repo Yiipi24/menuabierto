@@ -825,10 +825,15 @@ junto al botón la línea de `app/aviso-legal.js`.
   o un proveedor nuevo, va en esa lista; `tests/unitarias/legal.test.mjs` revisa
   que estén los que hay.
 - **La identidad del responsable** se prende con `LEGAL_RAZON_SOCIAL`,
-  `LEGAL_DOMICILIO` y `LEGAL_RFC` en Vercel (requiere despliegue). Sin ellas el
+  `LEGAL_DOMICILIO` y `LEGAL_RFC` en Vercel (requiere despliegue), y la ciudad
+  de los tribunales de los términos con `LEGAL_CIUDAD_TRIBUNALES`; sin ella, ese
+  párrafo no sale. Sin las otras el
   aviso nombra a "Menú Abierto", da el correo y dice que la razón social y el
   domicilio se dan a quien los pida. La ley pide la identidad y el domicilio
   del responsable: hay que llenarlas antes de lanzar.
+- **El asistente de WhatsApp**, al pedir la dirección de un pedido a domicilio,
+  dice quién la recibe y enlaza a `/privacidad#terceros`, donde está la
+  transferencia al restaurante: la ley pide el aviso antes de recabar el dato.
 - **`ACTUALIZADO`** (en `lib/legal.js`) es la fecha que ven ambas páginas: se
   cambia a mano cuando cambia el contenido.
 - El texto lo escribió el equipo a partir de lo que hace el código; conviene
