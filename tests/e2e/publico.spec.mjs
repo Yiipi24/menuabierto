@@ -118,8 +118,12 @@ test("el aviso de privacidad y los términos están publicados y enlazados desde
     expect(respuesta.status()).toBe(200);
     await expect(page.locator("h1")).toHaveText(titulo);
   }
-  await page.goto("/ayuda");
-  const pie = page.locator("footer");
-  await expect(pie.getByRole("link", { name: "Aviso de privacidad" })).toHaveAttribute("href", "/privacidad");
-  await expect(pie.getByRole("link", { name: "Términos y condiciones" })).toHaveAttribute("href", "/terminos");
+  // También donde se entra y se crea la cuenta, no solo en las páginas
+  // públicas: es ahí donde se entregan los datos.
+  for (const ruta of ["/ayuda", "/entrar", "/recuperar", "/registro"]) {
+    await page.goto(ruta);
+    const pie = page.locator("footer");
+    await expect(pie.getByRole("link", { name: "Aviso de privacidad" })).toHaveAttribute("href", "/privacidad");
+    await expect(pie.getByRole("link", { name: "Términos y condiciones" })).toHaveAttribute("href", "/terminos");
+  }
 });
