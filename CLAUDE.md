@@ -77,7 +77,9 @@ de WhatsApp" section says how a number gets connected.
 `ANTHROPIC_API_KEY` is read only by `lib/vision.js`, which turns a photo of a
 menu into sections and dishes for the owner to review. `VAPID_PRIVATE_KEY`
 (with `VAPID_PUBLIC_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_SUBJECT`) signs
-web push sends in `lib/push.js`; `CRON_SECRET` guards `/api/push/repartir`. The plan
+web push sends in `lib/push.js`; `CRON_SECRET` guards `/api/push/repartir`.
+`CIFRAS_SECRET` guards `/api/cifras`, which answers SoltecCPU's server with
+counts and never a row. The plan
 of a restaurant can only change through that key: a trigger rejects it from
 `anon` and `authenticated`, so "just update the column" from the panel fails
 by design.

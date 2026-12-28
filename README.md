@@ -395,6 +395,27 @@ El formulario hace `POST /api/waitlist`. Hoy la ruta valida el correo y lo
 registra en los logs de Vercel; cuando exista la base de datos hay que
 sustituir ese punto por la escritura real.
 
+## Cifras para SoltecCPU
+
+`GET /api/cifras` contesta los totales que enseña el tablero de operadores de
+SoltecCPU: dueños en la lista de espera, fichas publicadas, cuántas de esas
+tienen dueño, reclamos aprobados, fichas con un plan de paga vigente y vistas
+de ficha de los últimos 30 días. Qué cuenta cada una está en `lib/cifras.js`.
+
+```json
+{ "ok": true, "cifras": { "lista_de_espera": 12, "publicadas": 40, "con_dueno": 6, "reclamadas": 3, "de_paga": 2, "visitas": 1280 } }
+```
+
+- **Solo conteos.** No sale ningún nombre, correo ni fila, y SoltecCPU no tiene
+  ninguna llave de esta base.
+- **Solo con el secreto.** Pide `Authorization: Bearer <CIFRAS_SECRET>`, y sin
+  él contesta 401. `CIFRAS_SECRET` es de 32 caracteres o más; sin la variable, o
+  con una más corta, la ruta está cerrada para todos. En SoltecCPU el mismo
+  valor es `MENU_ABIERTO_FIGURES_KEY`. Para cambiarlo se cambian los dos y se
+  vuelven a desplegar: entre uno y otro, el tablero dice que no pudo leerlas.
+- **Todas o ninguna.** Si un conteo falla contesta 503, y el tablero dice que
+  no hay dato en vez de enseñar un cero.
+
 ## Indexación
 
 `/robots.txt` y `/sitemap.xml` se generan desde la app (`app/robots.js` y
