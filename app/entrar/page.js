@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Pie from "../pie";
 import { redirect } from "next/navigation";
 import { destinoTrasEntrar } from "../../lib/destino";
 import { rutaInterna } from "../../lib/rutas";
@@ -24,21 +25,24 @@ export default async function Entrar({ searchParams }) {
   }
 
   return (
-    <main className="panel-shell">
-      <div className="panel-card">
-        <Brand href="/" />
+    <>
+      <main className="panel-shell">
+        <div className="panel-card">
+          <Brand href="/" />
 
-        <h1>Entra a tu cuenta</h1>
-        <p className="panel-lead">
-          Con el correo y la contraseña que registraste.
-        </p>
+          <h1>Entra a tu cuenta</h1>
+          <p className="panel-lead">
+            Con el correo y la contraseña que registraste.
+          </p>
 
-        <EntrarForm next={next} />
+          <EntrarForm next={next} />
 
-        <p className="panel-pie">
-          ¿No tienes cuenta? <Link href="/registro">Crea una</Link>.
-        </p>
-      </div>
-    </main>
+          <p className="panel-pie">
+            ¿No tienes cuenta? <Link href="/registro">Crea una</Link>.
+          </p>
+        </div>
+      </main>
+      <Pie />
+    </>
   );
 }

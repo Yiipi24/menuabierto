@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Pie from "../pie";
 import { redirect } from "next/navigation";
 import { currentUser } from "../../lib/supabase";
 import ReclamarForm from "./form";
@@ -45,6 +46,7 @@ export default async function Reclamar({ searchParams }) {
         </p>
         <ReclamarForm fichaInicial={fichaInicial} />
       </main>
+      <Pie />
     </div>
   );
 }
